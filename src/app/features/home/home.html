@@ -1,0 +1,161 @@
+<main>
+  <!-- Hero -->
+  <section class="hero" [class.pending]="!loaded()">
+    <app-media class="hero-media" [src]="hero().src" [type]="hero().type" alt="Ciclista de estrada em posição de performance" />
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <p class="hero-kicker"><span class="line"></span> BIOMECÂNICA APLICADA AO CICLISMO</p>
+      <h1 class="hero-title">
+        {{ titleParts().main }}
+        @if (titleParts().accent) {
+          <span class="accent">{{ titleParts().accent }}</span>
+        }
+      </h1>
+      <p class="hero-subtitle">{{ hero().subtitle }}</p>
+
+      <div class="hero-actions">
+        <a app-button routerLink="/" fragment="servico" icon="arrow-up-right">Conhecer o serviço</a>
+        <a app-button variant="outline" [routerLink]="bookingLink()" icon="arrow-up-right">Agendar avaliação</a>
+      </div>
+
+      <p class="hero-note">
+        <span class="note-icon"><app-icon name="check" [size]="14" /></span>
+        AJUSTE INDIVIDUAL. EVOLUÇÃO REAL.
+      </p>
+    </div>
+
+    <a class="explore" routerLink="/" fragment="servico">
+      EXPLORE <app-icon name="arrow-down" [size]="20" />
+    </a>
+  </section>
+
+  <!-- Pilares -->
+  <div class="pillars">
+    <div class="container pillars-grid">
+      @for (p of content.pillars; track p; let i = $index) {
+        <div class="pillar"><span class="num">0{{ i + 1 }}</span>{{ p }}</div>
+      }
+    </div>
+  </div>
+
+  <!-- 01 O bikefit -->
+  <section id="servico" class="light">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow eyebrow--on-light"><span>01 /</span> O BIKEFIT</p>
+        <h2 class="h2-xl">Não é sobre a bike.<br />É sobre <span class="accent-ink">você nela.</span></h2>
+        <p class="body-ink first">
+          Cada corpo tem uma história, uma mobilidade e um jeito de pedalar. O bikefit conecta tudo isso à sua
+          bicicleta, encontrando a posição ideal para você.
+        </p>
+        <p class="body-ink">
+          Uma análise biomecânica completa para transformar pequenos ajustes em grandes diferenças — no conforto, na
+          saúde e no desempenho.
+        </p>
+        <a class="link-line" routerLink="/" fragment="processo">
+          Entenda o processo <app-icon name="arrow-up-right" [size]="14" />
+        </a>
+      </div>
+
+      <div class="photo-wrap">
+        <app-media class="photo" [src]="photo" alt="Ciclista de estrada em posição de performance" />
+        <span class="photo-caption">PRECISÃO QUE VOCÊ SENTE NO PEDAL.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Cada ajuste conta -->
+  <section class="container benefits">
+    <div>
+      <p class="eyebrow"><span>02 /</span> CADA AJUSTE CONTA</p>
+      <h2 class="h2-lg">Seu próximo nível<br />começa na posição.</h2>
+    </div>
+    <ul>
+      @for (b of content.benefits; track b.title; let i = $index) {
+        <li class="benefit">
+          <span class="benefit-num">0{{ i + 1 }}</span>
+          <div>
+            <h3>{{ b.title }}</h3>
+            <p>{{ b.description }}</p>
+          </div>
+          <app-icon class="benefit-arrow" name="arrow-up-right" [size]="20" />
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 03 Como funciona -->
+  <section id="processo" class="process">
+    <div class="container">
+      <p class="eyebrow"><span>03 /</span> COMO FUNCIONA</p>
+      <div class="process-head">
+        <h2 class="h2-lg">Ciência, escuta e ajuste fino.</h2>
+        @if (duration(); as minutes) {
+          <p class="process-duration">Cerca de {{ minutes | duration }} dedicadas a você.</p>
+        }
+      </div>
+      <ol class="steps">
+        @for (s of content.steps; track s.title; let i = $index) {
+          <li class="step">
+            <span class="step-num">0{{ i + 1 }} —</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.description }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 Para quem pedala -->
+  <section class="container audience">
+    <p class="eyebrow"><span>04 /</span> PARA QUEM PEDALA</p>
+    <h2 class="h2-lg audience-title">
+      Não importa a distância.<br /><span class="accent">Importa como você chega lá.</span>
+    </h2>
+    <ul class="audience-grid">
+      @for (a of content.audience; track a; let i = $index) {
+        <li><span class="audience-num">0{{ i + 1 }}</span>{{ a }}</li>
+      }
+    </ul>
+  </section>
+
+  <!-- 05 Sobre -->
+  <section id="sobre" class="light-alt">
+    <div class="container about">
+      <app-media class="about-photo" [src]="photo" alt="Matheus Yure" />
+      <div>
+        <p class="eyebrow eyebrow--on-light"><span>05 /</span> QUEM CUIDA DO SEU PEDAL</p>
+        <h2 class="about-name">Matheus Yure.</h2>
+        <p class="about-tagline">Biomecânica com olhar humano.</p>
+        <p class="body-ink first">
+          Apaixonado pelo ciclismo e pelo movimento, encontrei no bikefit uma forma de unir ciência e cuidado. Meu
+          trabalho é entender o que torna você único e traduzir isso em uma posição mais natural, confortável e
+          eficiente.
+        </p>
+        <p class="body-ink">
+          Do ciclista iniciante ao atleta de alta performance, cada atendimento é um novo ponto de partida.
+        </p>
+        <dl class="stats">
+          @for (s of stats; track s.label) {
+            <div>
+              <dt>{{ s.value }}</dt>
+              <dd>{{ s.label }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container cta">
+    <div>
+      <p class="cta-kicker">SEU CORPO. SUA BIKE. SEU MELHOR.</p>
+      <h2 class="h2-lg">Vamos encontrar o seu ajuste?</h2>
+    </div>
+    <a app-button [routerLink]="bookingLink()" icon="arrow-up-right">Agendar minha avaliação</a>
+  </section>
+
+  <app-site-footer />
+</main>

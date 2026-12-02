@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 import { clientGuard, guestGuard, providerGuard } from './core/guards/auth.guards';
 
-// As telas reais entram nas subetapas 7.x; ate la, /login, /agendamento e /painel usam a
+// As telas de /login, /agendamento e /painel entram nas subetapas 7.2 a 7.4; ate la usam a
 // pagina temporaria "session-check" para validar sessao e guards.
 const sessionCheck = () =>
   import('./features/dev/session-check/session-check').then((m) => m.SessionCheck);
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'styleguide' },
+  { path: '', pathMatch: 'full', loadComponent: () => import('./features/home/home').then((m) => m.Home) },
   {
     path: 'styleguide',
     loadComponent: () => import('./features/dev/styleguide/styleguide').then((m) => m.Styleguide),
