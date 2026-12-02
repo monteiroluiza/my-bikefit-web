@@ -1,6 +1,4 @@
 /** Textos fixos da Home (titulo, subtitulo e banner vem da API). */
-export const DEFAULT_PHOTO = '/images/cyclist.png';
-
 export const DEFAULT_HERO = {
   title: 'Sua bike ajustada ao seu corpo.',
   subtitle:

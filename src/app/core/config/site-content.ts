@@ -2,6 +2,9 @@
  * Conteudo institucional fixo. ATENCAO: valores ilustrativos vindos do prototipo;
  * substituir pelos dados reais antes de publicar.
  */
+/** Foto padrao (public/images/cyclist.png), usada quando nao ha banner enviado. */
+export const DEFAULT_PHOTO = '/images/cyclist.png';
+
 export const SITE_CONTENT = {
   contact: {
     email: 'contato@matheusyure.com',

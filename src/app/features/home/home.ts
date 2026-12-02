@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
-import { SITE_CONTENT } from '@app/core/config/site-content';
+import { DEFAULT_PHOTO, SITE_CONTENT } from '@app/core/config/site-content';
 import { ServiceOffering } from '@app/core/models';
 import { AuthService } from '@app/core/services/auth.service';
 import { CatalogApiService } from '@app/core/services/catalog-api.service';
@@ -12,7 +12,7 @@ import { Button } from '@app/shared/components/button/button';
 import { Icon } from '@app/shared/components/icon/icon';
 import { Media } from '@app/shared/components/media/media';
 import { DurationPipe } from '@app/shared/pipes/duration.pipe';
-import { DEFAULT_HERO, DEFAULT_PHOTO, HOME_CONTENT } from './home.content';
+import { DEFAULT_HERO, HOME_CONTENT } from './home.content';
 
 @Component({
   selector: 'app-home',

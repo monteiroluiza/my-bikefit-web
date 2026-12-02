@@ -1,0 +1,118 @@
+@use 'mixins' as *
+
+:host
+  display: block
+
+.login
+  display: grid
+  min-height: calc(100vh - var(--header-height))
+
+  @include up($bp-lg)
+    grid-template-columns: 1fr 1fr
+
+// ---------- Painel visual ----------
+.visual
+  position: relative
+  display: none
+  overflow: hidden
+
+  @include up($bp-lg)
+    display: block
+
+.visual-media
+  --media-position: 60% center
+  position: absolute
+  inset: 0
+
+.visual-overlay
+  position: absolute
+  inset: 0
+  background: rgba(0, 0, 0, 0.4)
+
+.visual-text
+  position: absolute
+  right: 48px
+  bottom: 64px
+  left: 64px
+
+.visual-kicker
+  margin-bottom: 20px
+  font-size: 12px
+  letter-spacing: 0.2em
+
+.visual-title
+  font-family: var(--font-display)
+  font-size: 60px
+  font-weight: 500
+  line-height: 1.08
+  letter-spacing: -0.05em
+
+// ---------- Formulario ----------
+.panel
+  width: 100%
+  max-width: 512px
+  margin-inline: auto
+  padding: 56px 24px
+
+  @include up($bp-lg)
+    padding-inline: 48px
+
+.heading
+  margin-top: 28px
+  font-size: 36px
+  line-height: 1.2
+  letter-spacing: -0.04em
+
+.sub
+  margin-top: 12px
+  font-size: 14px
+  color: var(--color-text-muted)
+
+.tabs
+  display: flex
+  margin: 36px 0 28px
+  border-bottom: 1px solid var(--color-line-strong)
+
+.tab
+  flex: 1
+  min-height: 48px
+  margin-bottom: -1px
+  border-bottom: 2px solid transparent
+  font-size: 14px
+  color: var(--color-text-muted)
+  transition: color var(--transition)
+
+  &[aria-selected='true']
+    border-bottom-color: var(--color-highlight)
+    color: var(--color-text)
+
+.form
+  display: grid
+  gap: 20px
+
+.password
+  position: relative
+
+  .input
+    padding-right: 52px
+
+.toggle
+  position: absolute
+  top: 0
+  right: 0
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 48px
+  height: 100%
+  color: var(--color-text-soft)
+
+.alert
+  padding: 12px
+  border: 1px solid var(--color-danger-line)
+  border-radius: 4px
+  font-size: 14px
+  color: var(--color-danger)
+
+.submit
+  padding-top: 8px
