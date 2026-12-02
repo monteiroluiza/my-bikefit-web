@@ -1,0 +1,38 @@
+<main class="container page">
+  <p class="eyebrow">00 / Styleguide</p>
+  <h1 class="title">Sua bike ajustada ao <span class="muted">seu corpo.</span></h1>
+  <p class="lead">Texto de apoio em Inter, títulos em Space Grotesk.</p>
+
+  <h2 class="section">Cores</h2>
+  <div class="swatches">
+    @for (s of swatches; track s.token) {
+      <div class="swatch">
+        <span class="chip" [style.background]="'var(' + s.token + ')'"></span>
+        <span>{{ s.name }}</span>
+      </div>
+    }
+  </div>
+
+  <h2 class="section">Campos</h2>
+  <div class="form">
+    <label class="field">
+      <span class="field__label">E-mail</span>
+      <input class="input" type="email" placeholder="voce@email.com" />
+    </label>
+    <label class="field">
+      <span class="field__label">Com erro</span>
+      <input class="input input--invalid" value="valor inválido" />
+      <span class="field-error">Mensagem de erro.</span>
+    </label>
+  </div>
+
+  <h2 class="section">Ícones</h2>
+  <div class="icons">
+    @for (name of icons; track name) {
+      <div class="icon-cell">
+        <app-icon [name]="name" [size]="22" />
+        <span>{{ name }}</span>
+      </div>
+    }
+  </div>
+</main>

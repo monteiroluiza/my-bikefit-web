@@ -1,0 +1,12 @@
+@use 'mixins' as *
+
+.font-display
+  font-family: var(--font-display)
+
+// Rotulo numerado das secoes ("01 / O BIKEFIT")
+.eyebrow
+  @include eyebrow
+  color: var(--color-text-muted)
+
+  &--on-light
+    color: var(--color-ink-muted)

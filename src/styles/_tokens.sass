@@ -1,0 +1,80 @@
+// Design tokens: unica fonte de verdade de cores, tipografia, raios e medidas.
+// Valores extraidos do layout do Figma Make. Componentes usam apenas var(--...).
+
+:root
+  color-scheme: dark
+
+  // Superficies (tema escuro)
+  --color-bg: #1a1a1c
+  --color-bg-header: rgba(25, 25, 27, 0.95)
+  --color-surface: #222225
+  --color-surface-raised: #2b2d31
+
+  // Superficies claras (secoes de destaque da Home)
+  --color-light: #f0f0f0
+  --color-light-alt: #e6e7e9
+
+  // Texto no tema escuro
+  --color-text: #ffffff
+  --color-text-soft: #d4d4d8
+  --color-text-muted: #a1a1aa
+  --color-text-faint: #71717a
+
+  // Texto sobre superficies claras
+  --color-ink: #1a1a1c
+  --color-ink-muted: #52525b
+  --color-ink-faint: #71717a
+
+  // Destaque (branco como highlight)
+  --color-highlight: #ffffff
+  --color-highlight-hover: #e4e4e7
+  --color-highlight-ink: #1a1a1c
+
+  // Linhas e bordas
+  --color-line-subtle: rgba(255, 255, 255, 0.1)
+  --color-line: rgba(255, 255, 255, 0.15)
+  --color-line-strong: rgba(255, 255, 255, 0.2)
+  --color-line-emphasis: rgba(255, 255, 255, 0.3)
+  --color-line-on-light: #d4d4d8
+  --color-line-on-light-strong: #a1a1aa
+
+  // Campos e interacao
+  --color-field-bg: rgba(255, 255, 255, 0.05)
+  --color-hover: rgba(255, 255, 255, 0.1)
+  --color-disabled-text: #52525b
+
+  // Status (visual monocromatico, como no layout)
+  --status-pending-bg: #3f3f46
+  --status-pending-border: #71717a
+  --status-pending-text: #ffffff
+  --status-confirmed-bg: #ffffff
+  --status-confirmed-border: #ffffff
+  --status-confirmed-text: #18181b
+  --status-closed-bg: transparent
+  --status-closed-border: #52525b
+  --status-closed-text: #a1a1aa
+
+  // Feedback de erro (unico tom de cor; o layout nao previa erro de API)
+  --color-danger: #f2a0a0
+  --color-danger-line: rgba(242, 160, 160, 0.4)
+
+  // Tipografia
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif
+
+  // Raios
+  --radius-sm: 5px
+  --radius-md: 6px
+  --radius-lg: 8px
+  --radius-full: 9999px
+
+  // Layout
+  --header-height: 88px
+  --container-max: 1440px
+  --gutter: 24px
+
+  // Movimento e camadas
+  --transition: 150ms ease
+  --z-header: 30
+  --z-toast: 50
+  --shadow-toast: 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.35)

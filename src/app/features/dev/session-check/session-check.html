@@ -1,0 +1,30 @@
+<main class="container page">
+  <p class="eyebrow">Temporário / 6.2</p>
+  <h1>{{ title }}</h1>
+
+  @if (auth.user(); as user) {
+    <p class="info">Logado como <strong>{{ user.name }}</strong> ({{ user.email }}) — {{ user.role }}</p>
+    <nav class="links">
+      <a routerLink="/agendamento">/agendamento</a>
+      <a routerLink="/painel">/painel</a>
+      <a routerLink="/styleguide">/styleguide</a>
+    </nav>
+    <button class="btn" type="button" (click)="logout()">Sair</button>
+  } @else {
+    <p class="info">Sem sessão.</p>
+    <form class="form" (ngSubmit)="login()">
+      <label class="field">
+        <span class="field__label">E-mail</span>
+        <input class="input" name="email" type="email" [(ngModel)]="email" required />
+      </label>
+      <label class="field">
+        <span class="field__label">Senha</span>
+        <input class="input" name="password" type="password" [(ngModel)]="password" required />
+      </label>
+      @if (error()) {
+        <p class="field-error">{{ error() }}</p>
+      }
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  }
+</main>

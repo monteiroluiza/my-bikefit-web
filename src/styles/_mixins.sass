@@ -1,0 +1,28 @@
+// Breakpoints (mesmos do layout: md = 768, lg = 1024)
+$bp-sm: 640px
+$bp-md: 768px
+$bp-lg: 1024px
+
+@mixin up($bp)
+  @media (min-width: $bp)
+    @content
+
+@mixin container
+  width: 100%
+  max-width: var(--container-max)
+  margin-inline: auto
+  padding-inline: var(--gutter)
+
+@mixin eyebrow
+  display: flex
+  align-items: center
+  gap: 16px
+  font-size: 11px
+  font-weight: 500
+  letter-spacing: 0.19em
+  text-transform: uppercase
+
+@mixin truncate
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
