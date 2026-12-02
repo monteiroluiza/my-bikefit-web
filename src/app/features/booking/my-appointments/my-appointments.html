@@ -1,0 +1,19 @@
+<section>
+  <h2 class="title">Meus agendamentos</h2>
+  <div class="list">
+    @for (a of sorted(); track a.id) {
+      <article class="item">
+        <div>
+          <h3>{{ a.serviceName }}</h3>
+          <p class="when">{{ when(a) }}</p>
+          @if (reason(a); as text) {
+            <p class="reason">Motivo: {{ text }}</p>
+          }
+        </div>
+        <app-status-badge [status]="a.status" />
+      </article>
+    } @empty {
+      <app-empty-state title="Seu próximo pedal ainda está por vir." description="Suas solicitações aparecerão aqui." />
+    }
+  </div>
+</section>

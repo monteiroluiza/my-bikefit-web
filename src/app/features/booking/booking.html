@@ -1,0 +1,77 @@
+<main class="page">
+  <p class="eyebrow"><span>01 /</span> AGENDAMENTO</p>
+  <h1 class="title">Reserve um tempo para evoluir.</h1>
+  <p class="sub">Escolha seu melhor dia. Matheus confirma os detalhes com você.</p>
+
+  <div class="layout">
+    <section class="card picker" aria-label="Escolha de data e horário">
+      @if (loadFailed()) {
+        <app-empty-state title="Não foi possível carregar os horários." description="Verifique sua conexão e tente novamente." />
+        <button app-button class="retry" variant="outline" type="button" (click)="loadSlots()">Tentar novamente</button>
+      } @else {
+        <app-calendar [selected]="selectedDay()" [availableDates]="availableDates()" (selectedChange)="selectDay($event)" />
+
+        <div class="times">
+          @if (loading()) {
+            <p class="muted">Carregando horários…</p>
+          } @else if (availableDates().size === 0) {
+            <app-empty-state title="Nenhum horário disponível no momento." description="Novos horários são publicados pelo Matheus. Volte em breve." />
+          } @else {
+            <h2 class="times-title">Horários para {{ dayLabel() }}</h2>
+            <div class="times-list">
+              @for (slot of daySlots(); track slot.id) {
+                <button
+                  type="button"
+                  class="time"
+                  [class.selected]="slot.id === selectedSlotId()"
+                  [attr.aria-pressed]="slot.id === selectedSlotId()"
+                  [attr.title]="slot.serviceName"
+                  (click)="selectSlot(slot)"
+                >
+                  {{ time(slot) }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <aside class="card summary" aria-label="Resumo do agendamento">
+      <p class="kicker">SEU PRÓXIMO AJUSTE</p>
+      <h2 class="summary-title">{{ selectedSlot()?.serviceName ?? 'Escolha um horário' }}</h2>
+      @if (description()) {
+        <p class="summary-desc">{{ description() }}</p>
+      }
+
+      <dl class="rows">
+        <div><dt>Duração</dt><dd>{{ selectedSlot() ? (selectedSlot()!.durationMinutes | duration) : '—' }}</dd></div>
+        <div><dt>Data</dt><dd>{{ dayLabel() || '—' }}</dd></div>
+        <div><dt>Horário</dt><dd>{{ selectedSlot() ? time(selectedSlot()!) : 'Selecione um horário' }}</dd></div>
+        <div><dt>Investimento</dt><dd>{{ selectedSlot() ? (selectedSlot()!.priceCents | money: selectedSlot()!.currency) : '—' }}</dd></div>
+      </dl>
+
+      <div class="field">
+        <label class="field__label" for="notes">Observações (opcional)</label>
+        <textarea
+          id="notes"
+          class="input"
+          rows="3"
+          maxlength="1000"
+          placeholder="Sua modalidade, tipo de bike ou algum desconforto…"
+          [ngModel]="notes()"
+          (ngModelChange)="notes.set($event)"
+        ></textarea>
+      </div>
+
+      <div class="action">
+        <button app-button type="button" icon="arrow-up-right" [disabled]="!selectedSlot() || submitting()" (click)="request()">
+          {{ submitting() ? 'Enviando…' : 'Solicitar agendamento' }}
+        </button>
+      </div>
+      <p class="note">Nenhum pagamento agora. Sua solicitação depende da aprovação do prestador.</p>
+    </aside>
+  </div>
+
+  <app-my-appointments [appointments]="mine()" />
+</main>

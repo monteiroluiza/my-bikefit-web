@@ -1,0 +1,38 @@
+@if (failed()) {
+  <app-empty-state title="Não foi possível carregar os agendamentos." description="Verifique sua conexão e tente novamente." />
+  <button app-button class="retry" variant="outline" type="button" (click)="load()">Tentar novamente</button>
+} @else if (loading()) {
+  <p class="muted">Carregando…</p>
+} @else {
+  <h2 class="heading">Aguardando seu olhar</h2>
+  <div class="list">
+    @for (a of pending(); track a.id) {
+      <app-request-card
+        [appointment]="a"
+        [busy]="busyId() === a.id"
+        (approve)="approve(a)"
+        (reject)="reject(a, $event)"
+      />
+    } @empty {
+      <app-empty-state title="Nenhuma solicitação pendente." description="Quando um cliente solicitar um horário, os detalhes aparecerão aqui." />
+    }
+  </div>
+
+  <h2 class="heading spaced">Agendamentos confirmados</h2>
+  <div class="list">
+    @for (a of upcoming(); track a.id) {
+      <app-request-card [appointment]="a" [busy]="busyId() === a.id" (cancel)="cancel(a, $event)" />
+    } @empty {
+      <app-empty-state title="Sua agenda está aberta a novas histórias." description="Os atendimentos aprovados serão exibidos aqui." />
+    }
+  </div>
+
+  @if (history().length > 0) {
+    <h2 class="heading spaced">Histórico</h2>
+    <div class="list">
+      @for (a of history(); track a.id) {
+        <app-request-card [appointment]="a" />
+      }
+    </div>
+  }
+}

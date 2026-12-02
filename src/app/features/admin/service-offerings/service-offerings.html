@@ -1,0 +1,69 @@
+<div class="layout">
+  <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h2 class="heading">{{ editingId() ? 'Editar serviço' : 'Novo serviço' }}</h2>
+
+    <div class="field">
+      <label class="field__label" for="s-name">Nome</label>
+      <input id="s-name" class="input" [class.input--invalid]="showError(form.controls.name, submitted())" formControlName="name" placeholder="Ex.: Bikefit completo" />
+      @if (showError(form.controls.name, submitted())) {
+        <p class="field-error">{{ errorMessage(form.controls.name, 'Informe o nome do serviço.') }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="s-desc">Descrição (opcional)</label>
+      <textarea id="s-desc" class="input" rows="3" formControlName="description" placeholder="Ex.: Avaliação individual + acompanhamento"></textarea>
+      @if (showError(form.controls.description, submitted())) {
+        <p class="field-error">{{ errorMessage(form.controls.description) }}</p>
+      }
+    </div>
+
+    <div class="pair">
+      <div class="field">
+        <label class="field__label" for="s-duration">Duração (minutos)</label>
+        <input id="s-duration" class="input" type="number" min="1" max="1440" [class.input--invalid]="showError(form.controls.durationMinutes, submitted())" formControlName="durationMinutes" />
+        @if (showError(form.controls.durationMinutes, submitted())) {
+          <p class="field-error">{{ errorMessage(form.controls.durationMinutes, 'Informe a duração.') }}</p>
+        }
+      </div>
+      <div class="field">
+        <label class="field__label" for="s-price">Valor (R$)</label>
+        <input id="s-price" class="input" inputmode="decimal" placeholder="450,00" [class.input--invalid]="showError(form.controls.price, submitted())" formControlName="price" />
+        @if (showError(form.controls.price, submitted())) {
+          <p class="field-error">{{ errorMessage(form.controls.price, 'Informe o valor.') }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="actions">
+      <button app-button type="submit" icon="arrow-up-right" [disabled]="saving()">{{ saving() ? 'Salvando…' : editingId() ? 'Salvar alterações' : 'Cadastrar serviço' }}</button>
+      @if (editingId()) {
+        <button app-button variant="outline" type="button" (click)="resetForm()">Cancelar edição</button>
+      }
+    </div>
+    <p class="hint">Mudanças de duração não alteram horários já publicados, e agendamentos existentes mantêm o valor da época.</p>
+  </form>
+
+  <section>
+    <h2 class="heading">Seus serviços</h2>
+    <ul class="list">
+      @for (s of items(); track s.id) {
+        <li class="item" [class.inactive]="!s.active">
+          <div class="info">
+            <h3>{{ s.name }}</h3>
+            @if (s.description) {
+              <p class="desc">{{ s.description }}</p>
+            }
+            <p class="meta">{{ s.durationMinutes | duration }} · {{ s.priceCents | money: s.currency }} · {{ s.active ? 'Ativo' : 'Inativo' }}</p>
+          </div>
+          <div class="buttons">
+            <button app-button variant="outline" type="button" (click)="edit(s)">Editar</button>
+            <button app-button variant="outline" type="button" (click)="toggleActive(s)">{{ s.active ? 'Desativar' : 'Ativar' }}</button>
+          </div>
+        </li>
+      } @empty {
+        <app-empty-state title="Nenhum serviço cadastrado." description="Cadastre o primeiro serviço para poder publicar horários." />
+      }
+    </ul>
+  </section>
+</div>

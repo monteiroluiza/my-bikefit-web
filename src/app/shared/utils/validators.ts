@@ -1,4 +1,5 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
+import { parsePriceToCents } from './money.utils';
 import { phoneDigits } from './phone.utils';
 
 /** Nome e sobrenome (ao menos duas palavras). */
@@ -13,4 +14,10 @@ export function phoneValidator(control: AbstractControl<string>): ValidationErro
   if (value === '') return null;
   const digits = phoneDigits(value).length;
   return digits >= 10 && digits <= 11 ? null : { phone: true };
+}
+
+/** Valor em reais (ex.: "450,00") maior que zero. */
+export function priceValidator(control: AbstractControl<string>): ValidationErrors | null {
+  const value = control.value ?? '';
+  return value === '' || parsePriceToCents(value) !== null ? null : { price: true };
 }

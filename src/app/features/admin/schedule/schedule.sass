@@ -1,0 +1,90 @@
+@use 'mixins' as *
+
+:host
+  display: block
+
+.layout
+  display: grid
+  align-items: start
+  gap: 32px
+
+  @include up($bp-lg)
+    grid-template-columns: 1fr 1fr
+
+.card
+  padding: 24px
+  border: 1px solid var(--color-line)
+  border-radius: var(--radius-lg)
+
+.form
+  display: grid
+  gap: 20px
+
+.heading
+  font-size: 24px
+
+.pair
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 16px
+
+.hint
+  font-size: 12px
+  line-height: 20px
+  color: var(--color-text-muted)
+
+  &.warn
+    color: var(--color-danger)
+
+.day-title
+  margin: 28px 0 16px
+  font-family: var(--font-sans)
+  font-size: 14px
+  font-weight: 400
+
+.slots
+  display: grid
+  gap: 8px
+
+.slot
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 12px
+  min-height: 56px
+  padding: 8px 12px
+  border: 1px solid var(--color-line)
+  border-radius: 4px
+  font-size: 14px
+
+.slot-service
+  flex: 1
+  color: var(--color-text-muted)
+
+.slot-free
+  color: var(--color-text-muted)
+
+.reserved
+  padding: 4px 10px
+  border: 1px solid var(--status-pending-border)
+  border-radius: 4px
+  background: var(--status-pending-bg)
+  font-size: 12px
+
+.remove
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  min-height: 44px
+  padding-inline: 12px
+  color: var(--color-text-soft)
+
+  &:hover:not(:disabled)
+    color: var(--color-text)
+
+  &:disabled
+    opacity: 0.4
+
+.muted
+  font-size: 14px
+  color: var(--color-text-muted)

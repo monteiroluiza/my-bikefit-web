@@ -1,0 +1,41 @@
+:host
+  display: block
+
+.title
+  margin-top: 20px
+  font-size: 36px
+  line-height: 1.2
+  letter-spacing: -0.04em
+
+.sub
+  margin-top: 12px
+  font-size: 14px
+  color: var(--color-text-muted)
+
+.tabs
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  margin-top: 36px
+  padding-bottom: 12px
+  border-bottom: 1px solid var(--color-line)
+
+.tab
+  display: inline-flex
+  align-items: center
+  min-height: 44px
+  padding: 12px 16px
+  border-radius: 4px
+  font-size: 14px
+  color: var(--color-text-soft)
+  transition: background-color var(--transition)
+
+  &:hover
+    background: var(--color-hover)
+
+  &.active
+    background: var(--color-highlight)
+    color: var(--color-highlight-ink)
+
+.content
+  margin-top: 36px

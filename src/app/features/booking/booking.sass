@@ -1,0 +1,119 @@
+@use 'mixins' as *
+
+:host
+  display: block
+
+.title
+  margin-top: 24px
+  font-size: 36px
+  line-height: 1.2
+  letter-spacing: -0.04em
+
+.sub
+  margin-top: 12px
+  font-size: 14px
+  color: var(--color-text-muted)
+
+.layout
+  display: grid
+  align-items: start
+  gap: 24px
+  margin-top: 40px
+
+  @include up($bp-lg)
+    grid-template-columns: 1.4fr 1fr
+
+.card
+  padding: 20px
+  border: 1px solid var(--color-line)
+  border-radius: var(--radius-lg)
+
+  @include up($bp-md)
+    padding: 32px
+
+.retry
+  margin-top: 16px
+
+.times
+  margin-top: 32px
+  padding-top: 24px
+  border-top: 1px solid var(--color-line)
+
+.times-title
+  font-family: var(--font-sans)
+  font-size: 14px
+  font-weight: 400
+
+.times-list
+  display: flex
+  flex-wrap: wrap
+  gap: 12px
+  margin-top: 16px
+
+.time
+  min-height: 44px
+  padding-inline: 20px
+  border: 1px solid var(--color-line-strong)
+  border-radius: 4px
+  font-size: 14px
+  transition: border-color var(--transition), background-color var(--transition)
+
+  &:hover
+    border-color: var(--color-highlight)
+
+  &.selected
+    border-color: var(--color-highlight)
+    background: var(--color-highlight)
+    color: var(--color-highlight-ink)
+
+.muted
+  font-size: 14px
+  color: var(--color-text-muted)
+
+// ---------- Resumo ----------
+.summary
+  background: var(--color-surface)
+  padding: 28px
+
+.kicker
+  font-size: 12px
+  letter-spacing: 0.15em
+  color: var(--color-text-muted)
+
+.summary-title
+  margin-top: 20px
+  font-size: 30px
+  line-height: 1.2
+
+.summary-desc
+  margin-top: 8px
+  font-size: 14px
+  color: var(--color-text-muted)
+
+.rows
+  display: grid
+  gap: 16px
+  margin-block: 28px
+  padding-block: 24px
+  border-block: 1px solid var(--color-line)
+  font-size: 14px
+
+  div
+    display: flex
+    justify-content: space-between
+    gap: 16px
+
+  dt
+    color: var(--color-text-muted)
+
+  dd
+    text-align: right
+
+.action
+  margin-top: 20px
+
+.note
+  margin-top: 16px
+  font-size: 12px
+  line-height: 20px
+  color: var(--color-text-muted)

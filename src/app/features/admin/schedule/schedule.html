@@ -1,0 +1,73 @@
+<div class="layout">
+  <form class="card form" (ngSubmit)="publish()">
+    <h2 class="heading">Publicar horários</h2>
+
+    @if (services().length === 0) {
+      <p class="hint">Cadastre um serviço ativo na aba Serviços para publicar horários.</p>
+    } @else {
+      <div class="field">
+        <label class="field__label" for="date">Data</label>
+        <input id="date" name="date" type="date" class="input" [min]="today" [ngModel]="date()" (ngModelChange)="date.set($event)" required />
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="service">Serviço</label>
+        <select id="service" name="service" class="input" [ngModel]="serviceId()" (ngModelChange)="serviceId.set($event)">
+          @for (s of services(); track s.id) {
+            <option [value]="s.id">{{ s.name }} — {{ s.durationMinutes | duration }} · {{ s.priceCents | money: s.currency }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="pair">
+        <div class="field">
+          <label class="field__label" for="start">Início</label>
+          <input id="start" name="start" type="time" class="input" [ngModel]="start()" (ngModelChange)="start.set($event)" required />
+        </div>
+        <div class="field">
+          <label class="field__label" for="end">Fim</label>
+          <input id="end" name="end" type="time" class="input" [ngModel]="end()" (ngModelChange)="end.set($event)" required />
+        </div>
+      </div>
+
+      @if (planned().length > 0 && !tooMany()) {
+        <p class="hint">Serão publicados {{ planned().length }} horário(s): {{ planned().join(', ') }}.</p>
+      } @else if (tooMany()) {
+        <p class="hint warn">Muitos horários de uma vez (máximo 40). Reduza a janela.</p>
+      } @else {
+        <p class="hint warn">A janela deve comportar ao menos um atendimento.</p>
+      }
+
+      <div>
+        <button app-button type="submit" icon="arrow-up-right" [disabled]="publishing() || planned().length === 0 || tooMany()">
+          {{ publishing() ? 'Publicando…' : 'Publicar horários' }}
+        </button>
+      </div>
+      <p class="hint">Os horários são criados em sequência, um a cada duração do serviço, e ficam disponíveis imediatamente para os clientes.</p>
+    }
+  </form>
+
+  <section class="card">
+    <app-calendar [selected]="date()" [availableDates]="availableDates()" (selectedChange)="date.set($event)" />
+
+    <h3 class="day-title">{{ dayLabel() }}</h3>
+    <ul class="slots">
+      @for (s of daySlots(); track s.id) {
+        <li class="slot">
+          <span class="slot-time">{{ time(s.startsAt) }} – {{ time(s.endsAt) }}</span>
+          <span class="slot-service">{{ s.serviceName }}</span>
+          @if (s.booked) {
+            <span class="reserved">Reservado</span>
+          } @else {
+            <span class="slot-free">Disponível</span>
+            <button type="button" class="remove" [attr.aria-label]="'Remover horário ' + time(s.startsAt)" [disabled]="removingId() === s.id" (click)="remove(s)">
+              <app-icon name="trash" [size]="16" /> Remover
+            </button>
+          }
+        </li>
+      } @empty {
+        <li class="muted">Nenhum horário publicado neste dia.</li>
+      }
+    </ul>
+  </section>
+</div>

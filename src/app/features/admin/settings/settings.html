@@ -1,0 +1,31 @@
+<form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2 class="heading">Segurança da conta</h2>
+
+  <div class="field">
+    <label class="field__label" for="current">Senha atual</label>
+    <input id="current" class="input" type="password" autocomplete="current-password" [class.input--invalid]="showError(form.controls.currentPassword, submitted())" formControlName="currentPassword" />
+    @if (showError(form.controls.currentPassword, submitted())) {
+      <p class="field-error">{{ errorMessage(form.controls.currentPassword, 'Informe a senha atual.') }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="new">Nova senha</label>
+    <input id="new" class="input" type="password" autocomplete="new-password" placeholder="De 8 a 72 caracteres" [class.input--invalid]="showError(form.controls.newPassword, submitted())" formControlName="newPassword" />
+    @if (showError(form.controls.newPassword, submitted())) {
+      <p class="field-error">{{ errorMessage(form.controls.newPassword, 'Informe a nova senha.') }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="confirm">Confirmar nova senha</label>
+    <input id="confirm" class="input" type="password" autocomplete="new-password" [class.input--invalid]="mismatch()" formControlName="confirm" />
+    @if (mismatch()) {
+      <p class="field-error">As senhas não conferem.</p>
+    }
+  </div>
+
+  <div>
+    <button app-button type="submit" [disabled]="saving()">{{ saving() ? 'Salvando…' : 'Atualizar senha' }}</button>
+  </div>
+</form>

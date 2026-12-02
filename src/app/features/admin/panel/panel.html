@@ -1,0 +1,17 @@
+<main class="page">
+  <p class="eyebrow"><span>MY /</span> ÁREA DO PRESTADOR</p>
+  <h1 class="title">Tudo no seu ritmo.</h1>
+  <p class="sub">Sua agenda, seus clientes e a sua marca em um só lugar.</p>
+
+  <nav class="tabs" aria-label="Seções do painel">
+    @for (t of tabs; track t.path) {
+      <a class="tab" [routerLink]="t.path" routerLinkActive="active">
+        {{ t.label }}@if (t.badge && state.pendingCount() > 0) {
+          ({{ state.pendingCount() }})
+        }
+      </a>
+    }
+  </nav>
+
+  <div class="content"><router-outlet /></div>
+</main>

@@ -1,0 +1,50 @@
+@let a = appointment();
+<article class="card">
+  <div class="head">
+    <div>
+      <h3 class="name">{{ a.client.name }}</h3>
+      <p class="contact">
+        <a [href]="'mailto:' + a.client.email">{{ a.client.email }}</a> ·
+        <a [href]="phoneHref()">{{ a.client.phone }}</a>
+      </p>
+    </div>
+    <app-status-badge [status]="a.status" />
+  </div>
+
+  <p class="when">{{ a.serviceName }} · {{ when() }}</p>
+  @if (a.clientNotes) {
+    <p class="notes">Observações: {{ a.clientNotes }}</p>
+  }
+  @if (savedReason()) {
+    <p class="notes">Motivo: {{ savedReason() }}</p>
+  }
+
+  @if (mode()) {
+    <div class="reason">
+      <label class="field__label" [attr.for]="'reason-' + a.id">Motivo (opcional)</label>
+      <textarea
+        class="input"
+        rows="2"
+        maxlength="500"
+        [id]="'reason-' + a.id"
+        [ngModel]="reason()"
+        (ngModelChange)="reason.set($event)"
+      ></textarea>
+      <div class="actions">
+        <button app-button type="button" [disabled]="busy()" (click)="confirm()">
+          {{ mode() === 'reject' ? 'Confirmar recusa' : 'Confirmar cancelamento' }}
+        </button>
+        <button app-button variant="outline" type="button" (click)="mode.set(null)">Voltar</button>
+      </div>
+    </div>
+  } @else if (a.status === 'pending') {
+    <div class="actions">
+      <button app-button type="button" icon="check" [disabled]="busy()" (click)="approve.emit()">Aprovar</button>
+      <button app-button variant="outline" type="button" [disabled]="busy()" (click)="mode.set('reject')">Recusar</button>
+    </div>
+  } @else if (canCancel()) {
+    <div class="actions">
+      <button app-button variant="outline" type="button" [disabled]="busy()" (click)="mode.set('cancel')">Cancelar agendamento</button>
+    </div>
+  }
+</article>

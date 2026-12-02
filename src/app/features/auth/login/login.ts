@@ -13,6 +13,11 @@ import { fullNameValidator, phoneValidator } from '@app/shared/utils/validators'
 
 type FieldName = 'name' | 'email' | 'phone' | 'password';
 
+const FIELD_BY_CODE: Record<string, FieldName> = {
+  EMAIL_ALREADY_REGISTERED: 'email',
+  INVALID_PHONE: 'phone',
+};
+
 const REQUIRED_MESSAGES: Record<string, string> = {
   name: 'Informe seu nome completo.',
   email: 'Informe seu e-mail.',
@@ -138,6 +143,13 @@ export class Login {
       control.setErrors({ server: message });
       control.markAsTouched();
     }
-    if (entries.length === 0) this.error.set(e.message);
+    const field = FIELD_BY_CODE[e.code];
+    if (entries.length === 0 && field) {
+      const control = this.form.controls[field];
+      control.setErrors({ server: e.message });
+      control.markAsTouched();
+    } else if (entries.length === 0) {
+      this.error.set(e.message);
+    }
   }
 }
