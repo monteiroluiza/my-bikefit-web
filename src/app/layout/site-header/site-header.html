@@ -1,0 +1,24 @@
+<header class="header">
+  <div class="container inner">
+    <app-brand />
+
+    @if (onHome()) {
+      <nav class="nav" aria-label="Seções da página">
+        @for (s of sections; track s.id) {
+          <a routerLink="/" [fragment]="s.id">{{ s.label }}</a>
+        }
+      </nav>
+    }
+
+    <div class="actions">
+      @if (auth.user(); as user) {
+        <span class="greeting">Olá, {{ auth.firstName() }}</span>
+        <a app-button variant="outline" [routerLink]="auth.homeFor(user.role)">Minha área</a>
+        <button type="button" class="logout" (click)="logout()">Sair</button>
+      } @else {
+        <a app-button variant="outline" class="hide-sm" routerLink="/login">Entrar</a>
+        <a app-button routerLink="/login" icon="arrow-up-right">Agendar</a>
+      }
+    </div>
+  </div>
+</header>

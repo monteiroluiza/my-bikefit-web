@@ -1,0 +1,8 @@
+@if (service.toast(); as toast) {
+  <div class="toast" [attr.data-kind]="toast.kind" [attr.role]="toast.kind === 'error' ? 'alert' : 'status'">
+    <span>{{ toast.message }}</span>
+    <button type="button" class="close" aria-label="Fechar aviso" (click)="service.dismiss()">
+      <app-icon name="x" [size]="16" />
+    </button>
+  </div>
+}

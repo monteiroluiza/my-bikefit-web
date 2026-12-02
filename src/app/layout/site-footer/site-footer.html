@@ -1,0 +1,23 @@
+<footer id="contato" class="footer">
+  <div class="container grid">
+    <app-brand />
+
+    <div class="col">
+      <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      <a [href]="contact.phoneHref">{{ contact.phone }}</a>
+      <a class="external" [href]="contact.instagramUrl" target="_blank" rel="noreferrer">
+        Instagram <app-icon name="arrow-up-right" [size]="14" />
+      </a>
+    </div>
+
+    <div class="col">
+      @for (line of contact.address; track line) {
+        <span>{{ line }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="legal">
+    © {{ year }} Matheus Yure · Bikefit &amp; Performance. Todos os direitos reservados.
+  </div>
+</footer>

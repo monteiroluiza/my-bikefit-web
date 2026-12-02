@@ -1,0 +1,16 @@
+@if (!src() || failed()) {
+  <div class="fallback">MATHEUS YURE — BIKEFIT</div>
+} @else if (type() === 'video') {
+  <video
+    [class.gray]="grayscale()"
+    [src]="src()"
+    [muted]="true"
+    [attr.aria-label]="alt() || null"
+    autoplay
+    loop
+    playsinline
+    (error)="failed.set(true)"
+  ></video>
+} @else {
+  <img [class.gray]="grayscale()" [src]="src()" [alt]="alt()" (error)="failed.set(true)" />
+}

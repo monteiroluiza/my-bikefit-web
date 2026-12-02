@@ -1,0 +1,71 @@
+:host
+  display: block
+
+.head
+  display: flex
+  align-items: center
+  justify-content: space-between
+  margin-bottom: 24px
+
+.title
+  font-size: 18px
+
+.nav
+  display: flex
+  gap: 8px
+
+.nav-btn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 44px
+  height: 44px
+  border: 1px solid var(--color-line-strong)
+  border-radius: 4px
+  transition: background-color var(--transition)
+
+  &:hover
+    background: var(--color-hover)
+
+.grid
+  display: grid
+  grid-template-columns: repeat(7, 1fr)
+  gap: 4px
+
+.weekday
+  padding-bottom: 12px
+  text-align: center
+  font-size: 12px
+  color: var(--color-text-muted)
+
+.day
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  min-height: 44px
+  border-radius: 4px
+  font-size: 14px
+  transition: background-color var(--transition)
+
+  &:hover:not(:disabled):not(.selected)
+    background: var(--color-hover)
+
+  &:disabled
+    color: var(--color-disabled-text)
+    cursor: default
+
+  &.selected
+    background: var(--color-highlight)
+    color: var(--color-highlight-ink)
+    font-weight: 700
+
+.dot
+  width: 4px
+  height: 4px
+  margin-top: 2px
+  border-radius: var(--radius-full)
+  background: var(--color-text-muted)
+
+.selected .dot
+  background: var(--color-highlight-ink)

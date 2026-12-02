@@ -26,6 +26,34 @@
     </label>
   </div>
 
+
+  <h2 class="section">Botões</h2>
+  <div class="row">
+    <button app-button icon="arrow-up-right" type="button">Conhecer o serviço</button>
+    <button app-button variant="outline" icon="arrow-up-right" type="button">Agendar avaliação</button>
+    <button app-button type="button" disabled>Desabilitado</button>
+    <button app-button variant="outline" type="button" (click)="toast.show('Solicitação enviada. Matheus vai confirmar em breve.')">Mostrar aviso</button>
+    <button app-button variant="outline" type="button" (click)="toast.error('Esse horário acabou de ser reservado.')">Aviso de erro</button>
+  </div>
+
+  <h2 class="section">Status, formatação e vazio</h2>
+  <div class="row">
+    @for (s of statuses; track s) {
+      <app-status-badge [status]="s" />
+    }
+  </div>
+  <p class="lead">{{ 45000 | money }} · {{ 120 | duration }} · {{ 90 | duration }} · {{ 45 | duration }}</p>
+  <app-empty-state class="block" title="Seu próximo pedal ainda está por vir." description="Suas solicitações aparecerão aqui." />
+
+  <h2 class="section">Calendário</h2>
+  <div class="calendar-box">
+    <app-calendar [selected]="selectedDay()" [availableDates]="availableDates" (selectedChange)="selectedDay.set($event)" />
+    <p class="lead">Selecionado: {{ selectedDay() }}</p>
+  </div>
+
+  <h2 class="section">Mídia (fallback sem imagem)</h2>
+  <app-media class="media" [src]="null" />
+
   <h2 class="section">Ícones</h2>
   <div class="icons">
     @for (name of icons; track name) {

@@ -1,0 +1,31 @@
+.toast
+  position: fixed
+  bottom: 24px
+  left: 50%
+  z-index: var(--z-toast)
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  width: calc(100% - 32px)
+  max-width: 512px
+  padding: 16px 24px
+  border: 1px solid var(--color-line-on-light-strong)
+  border-radius: var(--radius-md)
+  background: var(--color-highlight)
+  color: #18181b
+  font-size: 14px
+  font-weight: 500
+  box-shadow: var(--shadow-toast)
+  transform: translateX(-50%)
+
+  &[data-kind='error']
+    border-left: 4px solid var(--color-danger)
+
+.close
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  width: 44px
+  height: 44px
+  margin: -12px -12px -12px 0

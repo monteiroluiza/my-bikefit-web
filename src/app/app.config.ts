@@ -14,7 +14,7 @@ import { AuthService } from './core/services/auth.service';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' })),
     provideHttpClient(withInterceptors([apiErrorInterceptor])),
     // Restaura a sessao (cookie) antes de a primeira rota ser avaliada pelos guards.
     provideAppInitializer(() => inject(AuthService).restoreSession()),

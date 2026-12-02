@@ -1,0 +1,36 @@
+<div class="head">
+  <h3 class="title">{{ label() }}</h3>
+  <div class="nav">
+    <button type="button" class="nav-btn" aria-label="Mês anterior" (click)="shift(-1)">
+      <app-icon name="arrow-left" />
+    </button>
+    <button type="button" class="nav-btn" aria-label="Próximo mês" (click)="shift(1)">
+      <app-icon name="arrow-right" />
+    </button>
+  </div>
+</div>
+
+<div class="grid">
+  @for (d of weekdays; track d) {
+    <span class="weekday">{{ d }}</span>
+  }
+  @for (b of blanks(); track $index) {
+    <span></span>
+  }
+  @for (day of days(); track day.key) {
+    <button
+      type="button"
+      class="day"
+      [class.selected]="day.key === selected()"
+      [disabled]="!day.available"
+      [attr.aria-pressed]="day.key === selected()"
+      [attr.aria-label]="day.label"
+      (click)="selectedChange.emit(day.key)"
+    >
+      {{ day.n }}
+      @if (day.available) {
+        <span class="dot"></span>
+      }
+    </button>
+  }
+</div>

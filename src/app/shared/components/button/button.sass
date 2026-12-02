@@ -1,0 +1,32 @@
+:host
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 28px
+  min-height: 44px
+  padding: 12px 20px
+  border: 1px solid transparent
+  border-radius: var(--radius-sm)
+  background: var(--color-highlight)
+  color: var(--color-highlight-ink)
+  font-size: 14px
+  font-weight: 600
+  line-height: 1.25
+  cursor: pointer
+  transition: transform var(--transition), background-color var(--transition)
+
+:host(:hover:not(:disabled))
+  transform: translateY(-2px)
+  background: var(--color-highlight-hover)
+
+:host(.outline)
+  border-color: var(--color-line-emphasis)
+  background: transparent
+  color: var(--color-text)
+
+:host(.outline:hover:not(:disabled))
+  background: var(--color-hover)
+
+:host(:disabled)
+  opacity: 0.4
+  cursor: not-allowed
