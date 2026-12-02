@@ -28,7 +28,7 @@
       </div>
       <div class="field">
         <label class="field__label" for="s-price">Valor (R$)</label>
-        <input id="s-price" class="input" inputmode="decimal" placeholder="450,00" [class.input--invalid]="showError(form.controls.price, submitted())" formControlName="price" />
+        <input id="s-price" class="input" inputmode="numeric" autocomplete="off" placeholder="0,00" (input)="onPriceInput($event)" [class.input--invalid]="showError(form.controls.price, submitted())" formControlName="price" />
         @if (showError(form.controls.price, submitted())) {
           <p class="field-error">{{ errorMessage(form.controls.price, 'Informe o valor.') }}</p>
         }

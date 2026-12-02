@@ -9,7 +9,7 @@ import { EmptyState } from '@app/shared/components/empty-state/empty-state';
 import { DurationPipe } from '@app/shared/pipes/duration.pipe';
 import { MoneyPipe } from '@app/shared/pipes/money.pipe';
 import { errorMessage, showError } from '@app/shared/utils/form-errors';
-import { centsToInput, parsePriceToCents } from '@app/shared/utils/money.utils';
+import { centsToInput, maskPrice, parsePriceToCents } from '@app/shared/utils/money.utils';
 import { priceValidator } from '@app/shared/utils/validators';
 
 const EMPTY = { name: '', description: '', durationMinutes: 120, price: '' };
@@ -60,6 +60,11 @@ export class ServiceOfferings {
       durationMinutes: s.durationMinutes,
       price: centsToInput(s.priceCents),
     });
+  }
+
+  protected onPriceInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.form.controls.price.setValue(maskPrice(input.value));
   }
 
   protected resetForm(): void {

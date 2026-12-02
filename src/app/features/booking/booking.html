@@ -9,7 +9,7 @@
         <app-empty-state title="Não foi possível carregar os horários." description="Verifique sua conexão e tente novamente." />
         <button app-button class="retry" variant="outline" type="button" (click)="loadSlots()">Tentar novamente</button>
       } @else {
-        <app-calendar [selected]="selectedDay()" [availableDates]="availableDates()" (selectedChange)="selectDay($event)" />
+        <app-calendar [selected]="selectedDay()" [availableDates]="availableDates()" (selectedChange)="selectDay($event)" (monthChange)="loadMonth($event)" />
 
         <div class="times">
           @if (loading()) {

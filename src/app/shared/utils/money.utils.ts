@@ -7,7 +7,15 @@ export function parsePriceToCents(raw: string): number | null {
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : null;
 }
 
-/** 45000 -> "450,00". */
+const priceFmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** 45000 -> "450,00"; 123456 -> "1.234,56". */
 export function centsToInput(cents: number): string {
-  return (cents / 100).toFixed(2).replace('.', ',');
+  return priceFmt.format(cents / 100);
+}
+
+/** Mascara de digitacao: so numeros, preenchidos da direita para a esquerda ("45000" -> "450,00"). */
+export function maskPrice(raw: string): string {
+  const digits = raw.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9);
+  return digits === '' ? '' : centsToInput(Number(digits));
 }

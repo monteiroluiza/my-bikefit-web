@@ -48,7 +48,7 @@
   </form>
 
   <section class="card">
-    <app-calendar [selected]="date()" [availableDates]="availableDates()" (selectedChange)="date.set($event)" />
+    <app-calendar [selected]="date()" [availableDates]="availableDates()" (selectedChange)="date.set($event)" (monthChange)="loadMonth($event)" />
 
     <h3 class="day-title">{{ dayLabel() }}</h3>
     <ul class="slots">

@@ -11,10 +11,11 @@ import { Calendar } from '@app/shared/components/calendar/calendar';
 import { EmptyState } from '@app/shared/components/empty-state/empty-state';
 import { DurationPipe } from '@app/shared/pipes/duration.pipe';
 import { MoneyPipe } from '@app/shared/pipes/money.pipe';
-import { formatDateLong, formatTime, toDateKey } from '@app/shared/utils/date.utils';
+import { formatDateLong, formatTime, monthRange, toDateKey } from '@app/shared/utils/date.utils';
 import { MyAppointments } from './my-appointments/my-appointments';
 
-const WINDOW_DAYS = 180;
+// A API aceita no maximo 92 dias por consulta; meses alem da janela sao buscados ao navegar no calendario.
+const WINDOW_DAYS = 90;
 
 @Component({
   selector: 'app-booking',
@@ -80,6 +81,21 @@ export class Booking {
         },
         error: () => this.loadFailed.set(true),
       });
+  }
+
+  /** Busca os horarios do mes exibido quando ele esta alem da janela inicial. */
+  protected loadMonth(m: { year: number; month: number }): void {
+    const { from, to } = monthRange(m.year, m.month);
+    const start = from < new Date() ? new Date() : from;
+    if (to <= start) return;
+    this.availability.listFree(start, to).subscribe({
+      next: (list) =>
+        this.slots.update((current) => {
+          const known = new Set(current.map((s) => s.id));
+          return [...current, ...list.filter((s) => !known.has(s.id))];
+        }),
+      error: () => undefined,
+    });
   }
 
   protected selectDay(key: string): void {

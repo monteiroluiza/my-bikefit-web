@@ -10,9 +10,10 @@ import { Calendar } from '@app/shared/components/calendar/calendar';
 import { Icon } from '@app/shared/components/icon/icon';
 import { DurationPipe } from '@app/shared/pipes/duration.pipe';
 import { MoneyPipe } from '@app/shared/pipes/money.pipe';
-import { formatDateLong, formatTime, toDateKey, todayKey, zonedToInstant } from '@app/shared/utils/date.utils';
+import { formatDateLong, formatTime, monthRange, toDateKey, todayKey, zonedToInstant } from '@app/shared/utils/date.utils';
 
-const WINDOW_DAYS = 180;
+// A API aceita no maximo 92 dias por consulta; meses alem da janela sao buscados ao navegar no calendario.
+const WINDOW_DAYS = 90;
 const MAX_BATCH = 40;
 
 const toMinutes = (time: string): number => {
@@ -127,6 +128,19 @@ export class Schedule {
         }
         this.loadSlots();
       });
+  }
+
+  /** Busca os horarios do mes exibido quando ele esta alem da janela inicial. */
+  protected loadMonth(m: { year: number; month: number }): void {
+    const { from, to } = monthRange(m.year, m.month);
+    this.availability.listForProvider(from, to).subscribe({
+      next: (list) =>
+        this.slots.update((current) => {
+          const known = new Set(current.map((s) => s.id));
+          return [...current, ...list.filter((s) => !known.has(s.id))];
+        }),
+      error: () => undefined,
+    });
   }
 
   protected remove(slot: Slot): void {

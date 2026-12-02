@@ -86,3 +86,13 @@ function tzOffsetMs(ts: number): number {
   const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
   return asUtc - ts;
 }
+
+/** Intervalo [inicio do mes, inicio do mes seguinte) no fuso do negocio. month: 0-11. */
+export function monthRange(year: number, month: number): { from: Date; to: Date } {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const next = new Date(Date.UTC(year, month + 1, 1));
+  return {
+    from: new Date(zonedToInstant(`${year}-${pad(month + 1)}-01`, '00:00')),
+    to: new Date(zonedToInstant(`${next.getUTCFullYear()}-${pad(next.getUTCMonth() + 1)}-01`, '00:00')),
+  };
+}
