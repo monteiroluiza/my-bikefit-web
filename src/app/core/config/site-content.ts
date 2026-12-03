@@ -5,7 +5,7 @@ export const DEFAULT_PHOTO = '/cyclist.png';
 /** Fotos fixas das secoes (arquivos em public/images/). Para trocar, substitua o arquivo mantendo o nome. */
 export const PHOTOS = {
   service: '/images/servico.jpg',
-  about: '/images/sobre.jpg',
+  about: '/images/sobre.jpeg',
 } as const;
 
 export const SITE_CONTENT = {
