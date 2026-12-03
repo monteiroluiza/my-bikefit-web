@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
-import { DEFAULT_PHOTO } from '@app/core/config/site-content';
+import { PHOTOS } from '@app/core/config/site-content';
 import { ApiError, User } from '@app/core/models';
 import { AuthService } from '@app/core/services/auth.service';
 import { Button } from '@app/shared/components/button/button';
@@ -38,7 +38,7 @@ export class Login {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  protected readonly photo = DEFAULT_PHOTO;
+  protected readonly photo = PHOTOS.login;
 
   /** Abre direto no cadastro com /login?modo=cadastro. */
   protected readonly signup = signal(this.route.snapshot.queryParamMap.get('modo') === 'cadastro');
