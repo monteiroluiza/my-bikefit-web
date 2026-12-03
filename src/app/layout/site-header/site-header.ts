@@ -28,8 +28,8 @@ export class SiteHeader {
 
   protected readonly sections = [
     { label: 'Serviço', id: 'servico' },
-    { label: 'Como funciona', id: 'processo' },
     { label: 'Sobre', id: 'sobre' },
+    { label: 'Como funciona', id: 'processo' },
     { label: 'Contato', id: 'contato' },
   ];
 

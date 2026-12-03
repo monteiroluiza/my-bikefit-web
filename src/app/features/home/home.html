@@ -85,47 +85,12 @@
     </ul>
   </section>
 
-  <!-- 03 Como funciona -->
-  <section id="processo" class="process">
-    <div class="container">
-      <p class="eyebrow"><span>03 /</span> COMO FUNCIONA</p>
-      <div class="process-head">
-        <h2 class="h2-lg">Ciência, escuta e ajuste fino.</h2>
-        @if (duration(); as minutes) {
-          <p class="process-duration">Cerca de {{ minutes | duration }} dedicadas a você.</p>
-        }
-      </div>
-      <ol class="steps">
-        @for (s of content.steps; track s.title; let i = $index) {
-          <li class="step">
-            <span class="step-num">0{{ i + 1 }} —</span>
-            <h3>{{ s.title }}</h3>
-            <p>{{ s.description }}</p>
-          </li>
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- 04 Para quem pedala -->
-  <section class="container audience">
-    <p class="eyebrow"><span>04 /</span> PARA QUEM PEDALA</p>
-    <h2 class="h2-lg audience-title">
-      Não importa a distância.<br /><span class="accent">Importa como você chega lá.</span>
-    </h2>
-    <ul class="audience-grid">
-      @for (a of content.audience; track a; let i = $index) {
-        <li><span class="audience-num">0{{ i + 1 }}</span>{{ a }}</li>
-      }
-    </ul>
-  </section>
-
-  <!-- 05 Sobre -->
+  <!-- 03 Sobre -->
   <section id="sobre" class="light-alt">
     <div class="container about">
       <app-media class="about-photo" [src]="aboutPhoto" alt="Matheus Yure segurando o troféu de 4º lugar no Ironman Florianópolis" />
       <div>
-        <p class="eyebrow eyebrow--on-light"><span>05 /</span> QUEM CUIDA DO SEU PEDAL</p>
+        <p class="eyebrow eyebrow--on-light"><span>03 /</span> QUEM CUIDA DO SEU PEDAL</p>
         <h2 class="about-name">Matheus Yure.</h2>
         <p class="about-tagline">Biomecânica com olhar humano.</p>
         <p class="body-ink first">
@@ -149,6 +114,41 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- 04 Como funciona -->
+  <section id="processo" class="process">
+    <div class="container">
+      <p class="eyebrow"><span>04 /</span> COMO FUNCIONA</p>
+      <div class="process-head">
+        <h2 class="h2-lg">Ciência, escuta e ajuste fino.</h2>
+        @if (duration(); as minutes) {
+          <p class="process-duration">Cerca de {{ minutes | duration }} dedicadas a você.</p>
+        }
+      </div>
+      <ol class="steps">
+        @for (s of content.steps; track s.title; let i = $index) {
+          <li class="step">
+            <span class="step-num">0{{ i + 1 }} —</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.description }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 Para quem pedala -->
+  <section class="container audience">
+    <p class="eyebrow"><span>05 /</span> PARA QUEM PEDALA</p>
+    <h2 class="h2-lg audience-title">
+      Não importa a distância.<br /><span class="accent">Importa como você chega lá.</span>
+    </h2>
+    <ul class="audience-grid">
+      @for (a of content.audience; track a; let i = $index) {
+        <li><span class="audience-num">0{{ i + 1 }}</span>{{ a }}</li>
+      }
+    </ul>
   </section>
 
   <!-- CTA -->
