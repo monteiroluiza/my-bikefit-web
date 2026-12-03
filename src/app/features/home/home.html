@@ -139,16 +139,18 @@
   </section>
 
   <!-- 05 Para quem pedala -->
-  <section class="container audience">
-    <p class="eyebrow"><span>05 /</span> PARA QUEM PEDALA</p>
-    <h2 class="h2-lg audience-title">
-      Não importa a distância.<br /><span class="accent">Importa como você chega lá.</span>
-    </h2>
-    <ul class="audience-grid">
-      @for (a of content.audience; track a; let i = $index) {
-        <li><span class="audience-num">0{{ i + 1 }}</span>{{ a }}</li>
-      }
-    </ul>
+  <section class="light-alt">
+    <div class="container audience">
+      <p class="eyebrow eyebrow--on-light"><span>05 /</span> PARA QUEM PEDALA</p>
+      <h2 class="h2-lg audience-title">
+        Não importa a distância.<br /><span class="accent-ink">Importa como você chega lá.</span>
+      </h2>
+      <ul class="audience-grid">
+        @for (a of content.audience; track a; let i = $index) {
+          <li><span class="audience-num">0{{ i + 1 }}</span>{{ a }}</li>
+        }
+      </ul>
+    </div>
   </section>
 
   <!-- CTA -->
