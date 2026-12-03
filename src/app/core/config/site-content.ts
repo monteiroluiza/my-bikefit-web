@@ -1,6 +1,12 @@
 /** Conteudo institucional fixo (dados de contato do Matheus Yure). */
-/** Foto padrao (public/images/cyclist.png), usada quando nao ha banner enviado. */
-export const DEFAULT_PHOTO = '/images/cyclist.png';
+/** Foto padrao do topo (public/cyclist.png), usada quando nao ha banner enviado. */
+export const DEFAULT_PHOTO = '/cyclist.png';
+
+/** Fotos fixas das secoes (arquivos em public/images/). Para trocar, substitua o arquivo mantendo o nome. */
+export const PHOTOS = {
+  service: '/images/servico.jpg',
+  about: '/images/sobre.jpg',
+} as const;
 
 export const SITE_CONTENT = {
   contact: {
