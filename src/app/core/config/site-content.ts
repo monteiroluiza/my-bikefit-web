@@ -1,20 +1,15 @@
-/**
- * Conteudo institucional fixo. ATENCAO: valores ilustrativos vindos do prototipo;
- * substituir pelos dados reais antes de publicar.
- */
+/** Conteudo institucional fixo (dados de contato do Matheus Yure). */
 /** Foto padrao (public/images/cyclist.png), usada quando nao ha banner enviado. */
 export const DEFAULT_PHOTO = '/images/cyclist.png';
 
 export const SITE_CONTENT = {
   contact: {
-    email: 'contato@matheusyure.com',
-    phone: '(11) 99999-2024',
-    phoneHref: 'tel:+5511999992024',
-    instagramUrl: 'https://instagram.com/',
-    address: ['Rua dos Ciclistas, 120 — Vila Mariana', 'São Paulo, SP · Atendimento agendado'],
+    /** Sem e-mail publico por enquanto: o rodape omite o link quando vazio. */
+    email: '',
+    phone: '(84) 9830-9275',
+    phoneHref: 'tel:+558498309275',
+    instagramUrl: 'https://instagram.com/_mtyure',
+    address: ['Rua São José, 2202 – Espaço 2202', 'Natal, RN · Atendimento agendado'],
+    arrivalNote: 'Chegando, aperte o 4º botão da campainha para interfonar para a sala.',
   },
-  stats: [
-    { value: '8+', label: 'anos de experiência' },
-    { value: '1.200+', label: 'bikes ajustadas' },
-  ],
 } as const;

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
-import { DEFAULT_PHOTO, SITE_CONTENT } from '@app/core/config/site-content';
+import { DEFAULT_PHOTO } from '@app/core/config/site-content';
 import { ServiceOffering } from '@app/core/models';
 import { AuthService } from '@app/core/services/auth.service';
 import { CatalogApiService } from '@app/core/services/catalog-api.service';
@@ -25,7 +25,6 @@ export class Home {
   private readonly auth = inject(AuthService);
 
   protected readonly content = HOME_CONTENT;
-  protected readonly stats = SITE_CONTENT.stats;
   protected readonly photo = DEFAULT_PHOTO;
 
   /** undefined = carregando; null = falhou (usa os textos padrao). */

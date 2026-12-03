@@ -3,7 +3,9 @@
     <app-brand />
 
     <div class="col">
-      <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      @if (contact.email) {
+        <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      }
       <a [href]="contact.phoneHref">{{ contact.phone }}</a>
       <a class="external" [href]="contact.instagramUrl" target="_blank" rel="noreferrer">
         Instagram <app-icon name="arrow-up-right" [size]="14" />
@@ -14,6 +16,7 @@
       @for (line of contact.address; track line) {
         <span>{{ line }}</span>
       }
+      <span>{{ contact.arrivalNote }}</span>
     </div>
   </div>
 
